@@ -2,7 +2,7 @@ This is a list of things I did after I installed Archlinux. This is for an old v
 
 
 
-# Essentials
+### Essentials
 
 `pacman -S wpa_supplicant`  		# Allows you to connect to wifi, use "wifi-menu" once its installed
 
@@ -47,7 +47,7 @@ sudo pacman efibootmgr		#
 
 rsync htop zsh 
 
-# Audio Setup
+### Audio Setup
 pacman -S pulseaudio
 
 pacman -S pulseaudio-alsa
@@ -67,7 +67,7 @@ aplay -l
 
 by default the headphones work, low volume, adjust with alsamixer
 
-# Development and compiling
+### Development and compiling
 pacman -S gcc                    		# So you can compile sources
 
 pacman -S linux-headers
@@ -84,19 +84,19 @@ pacman -S dkms				# Needed for modprob and compiling wifi drivers
 neovim - need to build from git source https://github.com/neovim/neovim
 
 
-# Optional but possibly needed
+### Optional but possibly needed
 pacman -S net-tools              		# Installs ipconfig, which has beeen depreciated as its old "ip addr" is used instead but some apps refer to ipconfig
 
 pacman -S
 
-# Gui World
+### Gui World
 pacman -S xorg                   		# Installs X windows used by XFCE4
 
 pacman -S xfce4
 
 pacman -S firefox
 
-# Power Management
+### Power Management
 
 pacman -S powertop			# Does calibrations to determine whats using power
 
@@ -104,7 +104,7 @@ You need to calibrate it, store the values, then reload them on reboot
 
 sudo powertop --html			# does a calibration and stores the values in a html file
 
-# WIFI Setup
+## WIFI Setup
 get the broadcom drivers
 
 compile them via get
@@ -115,7 +115,7 @@ creates a pkg which you then need to install
 
 sudo pacman -U <createdpackagename>
 
-# Crontab
+### Crontab
 
 The following are good examples of things need in crontab
 @reboot /usr/bin/netctl start wlp2s0-highway
@@ -124,7 +124,7 @@ The following are good examples of things need in crontab
 
 @reboot /usr/bin/iptables-restore </etc/iptables.firewall.rules
 
-# Bluetooth
+### Bluetooth
 
 pacman -S bluez bluez-utils
 
@@ -133,63 +133,47 @@ modprobe -r btusb			# Unloads it from memory and disables, ie no power use
 rfkill block bluetooth			# disables Blue tooth ‘rfkill unblock bluetooth’ to renable
 
 
-# Environment Setup
+### Environment Setup
 
 alias ll='ls -lah'
 
 alias lll='ls -lash'
 
 export VISUAL=nano
-
-
-
-
-
-
-
-
 
-# Firewall setup
+### Firewall setup
 systemctl enable iptables.service
 systemctl enable ipset.service
 
 Minimum setup for iptables
 
-`#  Allow all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0`
-`-A INPUT -i lo -j ACCEPT`
-`-A INPUT -d 127.0.0.0/8 -j REJECT`
+    #  Allow all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
+    -A INPUT -i lo -j ACCEPT
+    -A INPUT -d 127.0.0.0/8 -j REJECT
+    #  Accept all established inbound connections
+    -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+    #  Allow all outbound traffic - you can modify this to only allow certain traffic
+    -A OUTPUT -j ACCEPT
+    #  Allow HTTP and HTTPS connections from anywhere (the normal ports for websites and SSL) although blocking
+    # port 80 is advisable.
+    -A INPUT -p tcp --dport 80 -j ACCEPT
+    -A INPUT -p tcp --dport 443 -j ACCEPT
 
-`#  Accept all established inbound connections`
-`-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT`
-
-`#  Allow all outbound traffic - you can modify this to only allow certain traffic`
-`-A OUTPUT -j ACCEPT`
-
-`#  Allow HTTP and HTTPS connections from anywhere (the normal ports for websites and SSL).`
-`#-A INPUT -p tcp --dport 80 -j ACCEPT`
-`#-A INPUT -p tcp --dport 443 -j ACCEPT`
-
-`#  Allow SSH connections`
-`#`
-`#  The -dport number should be the same port number you set in sshd_config`
-`#`
-
-`#-A INPUT -p tcp --dport 22 -s 124.170.4.173  -j ACCEPT`
-`-A INPUT -p tcp --dport 22 -s 192.168.0.0/24 -j ACCEPT`
-`-A INPUT -p tcp --dport 22 -s 127.0.0.0/8 -j ACCEPT`
-`-A INPUT -p tcp --dport 22 -j DROP`
-
-`#  Allow ping`
-`-A INPUT -p icmp -j ACCEPT`
-
-`#  Log iptables denied calls`
-`-A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7`
-
-`#  Drop all other inbound - default deny unless explicitly allowed policy`
-`-A INPUT -j DROP`
-`-A FORWARD -j DROP`
-
-`COMMIT`
+     #  Allow SSH connections
+     #
+     #  The -dport number should be the same port number you set in sshd_config
+     #
+     -A INPUT -p tcp --dport 22 -s 192.168.0.0/16 -j ACCEPT
+     -A INPUT -p tcp --dport 22 -s 127.0.0.0/8 -j ACCEPT
+     -A INPUT -p tcp --dport 22 -j DROP
+     #  Allow ping
+     -A INPUT -p icmp -j ACCEPT
+    #  Log iptables denied calls
+    -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
+    #  Drop all other inbound - default deny unless explicitly allowed policy
+    -A INPUT -j DROP
+    -A FORWARD -j DROP
+    COMMIT
 
 Stick this is /etc/iptables.firewall.rules and use the iptables-restore command on the file
 
