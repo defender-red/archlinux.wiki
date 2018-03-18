@@ -10,16 +10,16 @@ This is a list of things I did after I installed Archlinux. This is for an old v
 
 `pacman -S lynx`                        # Text browser
 
-pacman -S dialog                 		# so I can use my qq script for admin managment
+`pacman -S dialog`                 		# so I can use my qq script for admin managment
 
-pacman -S cronie                 		# So cron jobs work, remember to enable after install "systemctl enable 
+`pacman -S cronie `                		# So cron jobs work, remember to enable after install "systemctl enable 
 cronie"
-pacman -S cifs-utils             		# So can mount samba shares "mount -t cifs //192.168.0.1/volume9 /mnt"
+`pacman -S cifs-utils`             		# So can mount samba shares "mount -t cifs //192.168.0.1/volume9 /mnt"
 
-pacman -S sudo                   		# Once installed and configured, trash root accounts bpasword so no logins 
+`pacman -S sudo `                  		# Once installed and configured, trash root accounts bpasword so no logins 
 can occur via shadow file
 
-pacman -S tmux                  		# In "tmux.conf" add "set-window-option -g mode-keys vi" otherwise hilighting is impossible, no PgUp key on Mac
+`pacman -S tmux `                 		# In "tmux.conf" add "set-window-option -g mode-keys vi" otherwise hilighting is impossible, no PgUp key on Mac
 					# Note: 'ctl-B [' enters screen move mode, move keys press space to start hilight, move, enter adds to buffer. ctrl-b ] will paste
 
 `pacman -S ibam`                   		# Batter management, see battery status
@@ -32,8 +32,7 @@ pacman -S tmux                  		# In "tmux.conf" add "set-window-option -g mod
 
 `pacman -S wget`
 
-`pacman -S pv`				# Allows you to pipe data through it so you can see how much data is being 
-`transfered`
+`pacman -S pv`				# Allows you to pipe data through it so you can see how much data is being transfered
 
 `sudo pacman -S unzip`
 
