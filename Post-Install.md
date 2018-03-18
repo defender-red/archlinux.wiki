@@ -193,9 +193,13 @@ alias lll="ls -la"
 This is a prompt with a date, useful so when issuing commands you can see how long they took and when you issued them. I also like to chnage the color of the user name so its red for admin and green for general user.
 
 Red Prompt for user name
+
 `export PS1='\t \[\e[0;35m\]\u\[\e[0m\]@:\[\e[0;32m\]\w\[\e[0m\]\$ '`
+
 Green Prompt for user name
+
 `export PS1='\t \[\e[0;32m\]\u\[\e[0m\]@:\[\e[0;32m\]\w\[\e[0m\]\$ '`
+
 
 
 
