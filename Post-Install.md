@@ -22,87 +22,87 @@ can occur via shadow file
 pacman -S tmux                  		# In "tmux.conf" add "set-window-option -g mode-keys vi" otherwise hilighting is impossible, no PgUp key on Mac
 					# Note: 'ctl-B [' enters screen move mode, move keys press space to start hilight, move, enter adds to buffer. ctrl-b ] will paste
 
-pacman -S ibam                   		# Batter management, see battery status
+`pacman -S ibam`                   		# Batter management, see battery status
 
-pacman -S ipset                  		# allows you to setup blocks of addresses in iptables
+`pacman -S ipset`                  		# allows you to setup blocks of addresses in iptables
 
-pacman -S pm-utils			# Power Management Utils
+`pacman -S pm-utils`			# Power Management Utils
 
-pacman -S bind-tools			# Installs dig,host,nslookup
+`pacman -S bind-tools`			# Installs dig,host,nslookup
 
-pacman -S wget
+`pacman -S wget`
 
-pacman -S pv				# Allows you to pipe data through it so you can see how much data is being 
-transfered
+`pacman -S pv`				# Allows you to pipe data through it so you can see how much data is being 
+`transfered`
 
-sudo pacman -S unzip
+`sudo pacman -S unzip`
 
-sudo pacman -S rfkill			# Controls Radio devices, ie Wifi & Bluetooth
+`sudo pacman -S rfkill`			# Controls Radio devices, ie Wifi & Bluetooth
 
-sudo pacman -S lsof			# open files
+`sudo pacman -S lsof`			# open files
 
-sudo pacman hdparm			# hdparm -t /dev/sda	<- Speed test
+`sudo pacman hdparm`			# hdparm -t /dev/sda	<- Speed test
 
-sudo pacman efibootmgr		#
+`sudo pacman efibootmgr`		# For MacPro to interigate 'bios' variables
 
-rsync htop zsh 
+`rsync htop zsh` 
 
 ### Audio Setup
-pacman -S pulseaudio
+`pacman -S pulseaudio`
 
-pacman -S pulseaudio-alsa
+`pacman -S pulseaudio-alsa`
 
-pacman -S ffmpeg
+`pacman -S ffmpeg`
 
-pacman -S alsa-utils			# Very important, installs volume controls, alsamixer
+`pacman -S alsa-utils`			# Very important, installs volume controls, alsamixer
 
-pacman -S pavucontrol		# For GUI
+`pacman -S pavucontrol`		# For GUI
 
-pacman -S mplayer
+`pacman -S mplayer`
 
-Notes:
+### Notes:
 
-cat /proc/asound/pcm			# Lists available sound cards
-aplay -l
+`cat /proc/asound/pcm`			# Lists available sound cards
+`aplay -l`
 
 by default the headphones work, low volume, adjust with alsamixer
 
 ### Development and compiling
-pacman -S gcc                    		# So you can compile sources
+`pacman -S gcc`                    		# So you can compile sources
 
-pacman -S linux-headers
+`pacman -S linux-headers`
 
-pacman -S base-devel		# Installs lots of packages for building source
+`pacman -S base-devel`		# Installs lots of packages for building source
 
-pacman -S cmake
+`pacman -S cmake`
 
-pacman -S git
+`pacman -S git`
 
-pacman -S dkms				# Needed for modprob and compiling wifi drivers
+`pacman -S dkms`				# Needed for modprob and compiling wifi drivers
 
 
 neovim - need to build from git source https://github.com/neovim/neovim
 
 
 ### Optional but possibly needed
-pacman -S net-tools              		# Installs ipconfig, which has beeen depreciated as its old "ip addr" is used instead but some apps refer to ipconfig
+`pacman -S net-tools `             		# Installs ipconfig, which has beeen depreciated as its old "ip addr" is used instead but some apps refer to ipconfig
 
 pacman -S
 
 ### Gui World
-pacman -S xorg                   		# Installs X windows used by XFCE4
+`pacman -S xorg`                   		# Installs X windows used by XFCE4
 
-pacman -S xfce4
+`pacman -S xfce4`
 
-pacman -S firefox
+`pacman -S firefox`
 
 ### Power Management
 
-pacman -S powertop			# Does calibrations to determine whats using power
+`pacman -S powertop`			# Does calibrations to determine whats using power
 
 You need to calibrate it, store the values, then reload them on reboot
 
-sudo powertop --html			# does a calibration and stores the values in a html file
+`sudo powertop --html`			# does a calibration and stores the values in a html file
 
 ## WIFI Setup
 get the broadcom drivers
@@ -135,15 +135,15 @@ rfkill block bluetooth			# disables Blue tooth ‘rfkill unblock bluetooth’ to
 
 ### Environment Setup
 
-alias ll='ls -lah'
+`alias ll='ls -lah'`
 
-alias lll='ls -lash'
+`alias lll='ls -lash'`
 
-export VISUAL=nano
+`export VISUAL=nano`
 
 ### Firewall setup
-systemctl enable iptables.service
-systemctl enable ipset.service
+`systemctl enable iptables.service`
+`systemctl enable ipset.service`
 
 Minimum setup for iptables
 
@@ -180,15 +180,15 @@ Stick this is /etc/iptables.firewall.rules and use the iptables-restore command 
 # Startup commands
 crontab for root needs to initalize iptable rules using followinf line
 
-@reboot  /usr/bin/iptables-restore </etc/iptables.firewall.rules
+`@reboot  /usr/bin/iptables-restore </etc/iptables.firewall.rules`
 
 /etc/profile needs some basic configs to make life easier
 
 # Global shell startups
 
-alias ll="ls -l"
+`alias ll="ls -lh"`
 
-alias lll="ls -la"
+`alias lll="ls -lah"`
 
 This is a prompt with a date, useful so when issuing commands you can see how long they took and when you issued them. I also like to chnage the color of the user name so its red for admin and green for general user.
 
